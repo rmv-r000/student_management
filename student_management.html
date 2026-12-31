@@ -1,0 +1,419 @@
+  
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Student Management</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #eef2f8;
+            color: #666;
+        }
+
+        .page {
+            width: min(875px, calc(100% - 32px));
+            margin: 35px auto;
+            padding: 38px 24px 22px;
+            background: white;
+            border-radius: 11px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+        }
+
+        h1 {
+            margin: 0 0 12px;
+            text-align: center;
+            color: #1f4d7a;
+            font-size: clamp(28px, 5vw, 48px);
+            font-weight: 600;
+        }
+
+        .status {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .success {
+            color: #218333;
+            font-weight: bold;
+            font-size: 17px;
+            margin-bottom: 5px;
+        }
+
+        h2 {
+            margin: 0 0 8px;
+            color: #234e78;
+            font-size: 21px;
+            font-weight: 500;
+        }
+
+        .auth-message {
+            font-size: 16px;
+            margin-bottom: 9px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        button {
+            border: none;
+            border-radius: 4px;
+            background: #216da7;
+            color: white;
+            padding: 10px 17px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: background 0.15s;
+        }
+
+        button:hover {
+            background: #185782;
+        }
+
+        .form-section {
+            width: 367px;
+            max-width: 100%;
+            margin: 42px 0 24px;
+        }
+
+        .form-section h3 {
+            color: #234e78;
+            font-size: 19px;
+            margin: 0 0 30px;
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 11px 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 13px;
+            margin-bottom: 11px;
+            outline-color: #216da7;
+        }
+
+        .add-button {
+            width: calc(100% - 8px);
+            margin-left: 4px;
+        }
+
+        .list-section h3 {
+            text-align: center;
+            color: #234e78;
+            font-size: 19px;
+            margin: 0 0 18px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 16px;
+        }
+
+        th {
+            background: #216da7;
+            color: white;
+            text-align: left;
+            padding: 14px 10px;
+            border: 1px solid #d4d4d4;
+        }
+
+        td {
+            padding: 15px 10px;
+            border: 1px solid #ddd;
+            color: #666;
+        }
+
+        .delete-button {
+            padding: 10px 16px;
+        }
+
+        .notice {
+            margin: 14px 0 0;
+            text-align: center;
+            min-height: 18px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            .page {
+                margin: 16px auto;
+                padding: 25px 14px 18px;
+            }
+
+            table {
+                font-size: 13px;
+            }
+
+            th, td {
+                padding: 10px 7px;
+            }
+
+            .delete-button {
+                padding: 7px 9px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="page">
+
+        <h1>Secure Student Management</h1>
+
+        <section class="status">
+            <div class="success">Login successful!</div>
+
+            <h2>Student Dashboard</h2>
+
+            <div class="auth-message">
+                JWT Authentication Successful!
+            </div>
+
+            <div class="buttons">
+                <button id="logoutBtn">Logout</button>
+                <button id="getStudentsBtn">Get Students</button>
+            </div>
+        </section>
+
+        <section class="form-section">
+
+            <h3>Add New Student</h3>
+
+            <form id="studentForm">
+
+                <input
+                    id="studentName"
+                    type="text"
+                    placeholder="Student Name"
+                    aria-label="Student Name"
+                    required
+                >
+
+                <input
+                    id="studentCourse"
+                    type="text"
+                    placeholder="Course"
+                    aria-label="Course"
+                    required
+                >
+
+                <button class="add-button" type="submit">
+                    Add Student
+                </button>
+
+            </form>
+
+        </section>
+
+        <section class="list-section">
+
+            <h3>Student List</h3>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Course</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="studentTable">
+
+                    <tr>
+                        <td>1</td>
+                        <td>Ravi</td>
+                        <td>Java Full Stack</td>
+                        <td>
+                            <button class="delete-button">Delete</button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>2</td>
+                        <td>Kiran</td>
+                        <td>ReactJS</td>
+                        <td>
+                            <button class="delete-button">Delete</button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>3</td>
+                        <td>Suresh</td>
+                        <td>Angular</td>
+                        <td>
+                            <button class="delete-button">Delete</button>
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+            <div class="notice" id="notice"></div>
+
+        </section>
+
+    </main>
+
+    <script>
+
+        let students = [
+            { id: 1, name: "Ravi", course: "Java Full Stack" },
+            { id: 2, name: "Kiran", course: "ReactJS" },
+            { id: 3, name: "Suresh", course: "Angular" }
+        ];
+
+        const table = document.getElementById("studentTable");
+        const notice = document.getElementById("notice");
+
+        // Display student records
+        function renderStudents() {
+
+            table.innerHTML = "";
+
+            students.forEach(student => {
+
+                const row = document.createElement("tr");
+
+                row.innerHTML = `
+                    <td>${student.id}</td>
+                    <td></td>
+                    <td></td>
+                    <td>
+                        <button class="delete-button" data-id="${student.id}">
+                            Delete
+                        </button>
+                    </td>
+                `;
+
+                row.children[1].textContent = student.name;
+                row.children[2].textContent = student.course;
+
+                table.appendChild(row);
+
+            });
+
+        }
+
+        // Add student and prevent duplicate names
+        document.getElementById("studentForm")
+            .addEventListener("submit", function(event) {
+
+                event.preventDefault();
+
+                const name = document.getElementById("studentName")
+                    .value.trim();
+
+                const course = document.getElementById("studentCourse")
+                    .value.trim();
+
+                if (!name || !course) {
+                    return;
+                }
+
+                // Check whether student name already exists
+                const duplicate = students.some(student =>
+                    student.name.trim().toLowerCase() ===
+                    name.trim().toLowerCase()
+                );
+
+                // Display duplicate error
+                if (duplicate) {
+
+                    notice.textContent =
+                        "Duplicate Records Are Not Allowed";
+
+                    notice.style.color = "#c62828";
+
+                    return;
+                }
+
+                // Add new student
+                students.push({
+
+                    id: students.length
+                        ? Math.max(...students.map(s => s.id)) + 1
+                        : 1,
+
+                    name: name,
+                    course: course
+
+                });
+
+                renderStudents();
+
+                event.target.reset();
+
+                notice.textContent =
+                    "Student added successfully!";
+
+                notice.style.color = "#218333";
+
+            });
+
+        // Delete student
+        table.addEventListener("click", function(event) {
+
+            if (!event.target.matches(".delete-button")) {
+                return;
+            }
+
+            const id = Number(event.target.dataset.id);
+
+            students = students.filter(student =>
+                student.id !== id
+            );
+
+            renderStudents();
+
+            notice.textContent = "Student deleted.";
+
+            notice.style.color = "#218333";
+
+        });
+
+        // Get students
+        document.getElementById("getStudentsBtn")
+            .addEventListener("click", function() {
+
+                renderStudents();
+
+                notice.textContent =
+                    "Student list loaded.";
+
+                notice.style.color = "#218333";
+
+            });
+
+        // Logout demo
+        document.getElementById("logoutBtn")
+            .addEventListener("click", function() {
+
+                notice.textContent =
+                    "Logged out (demo).";
+
+                notice.style.color = "#c62828";
+
+            });
+
+    </script>
+
+</body>
+</html>
